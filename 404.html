@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YTP Factory — AI-Driven Video Automation Factory — Interactive Demo</title>
+<meta name="description" content="Turns ordinary footage into YouTube Poop remixes via a multi-agent AI pipeline, FAISS RAG, and multimodal generation">
+<style>
+:root{--bg:#0a0b10;--panel:#13151d;--panel2:#1a1d28;--line:#262a38;--txt:#e7e9f2;--mut:#9aa0b4;--acc:#ff3d6e;--acc2:#7c5cff}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--txt);font:15px/1.6 'Inter',system-ui,'Noto Sans TC',sans-serif}
+a{color:var(--acc)}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.badge{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:#11131b}
+header.hero{padding:72px 0 36px;background:radial-gradient(900px 380px at 70% -10%,#ff3d6e22,transparent),radial-gradient(700px 300px at 0% 10%,#7c5cff1f,transparent)}
+h1{font-size:clamp(30px,5vw,48px);margin:16px 0 8px;font-weight:800;letter-spacing:-.02em}
+.tag{color:var(--mut);font-size:18px;max-width:680px}
+.cta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#0a0b10;font-weight:700;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.btn.ghost{background:#11131b;color:var(--txt);border:1px solid var(--line)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);margin:0 0 18px}
+.demo{display:grid;grid-template-columns:340px 1fr;gap:18px}@media(max-width:780px){.demo{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.field label{display:block;font-size:12px;color:var(--mut);margin:12px 0 6px}
+.field input,.field select,.field textarea{width:100%;background:#0d0f16;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px;font:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chip{font-size:12px;color:var(--mut);background:#11131b;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.out{min-height:280px;display:grid;place-items:center;text-align:center;color:var(--mut)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.thumb{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);position:relative;overflow:hidden;display:grid;place-items:end;padding:8px;font-size:11px;color:#fff;text-shadow:0 1px 4px #000}
+.metrics{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.metric .v{font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .k{color:var(--mut);font-size:12px;margin-top:4px}
+.steps{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.step{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px}.arrow{color:var(--mut)}
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.feat .card h3{margin:0 0 6px;font-size:15px}.feat .card p{margin:0;color:var(--mut);font-size:13px}
+footer{padding:40px 0 64px;color:var(--mut);font-size:13px}.note{font-size:12px;color:var(--mut);margin-top:10px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #fff5;border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+</style></head><body>
+<header class="hero"><div class="wrap">
+<span class="badge">Interactive Demo · Generative AI · Video</span>
+<h1>YTP Factory — AI-Driven Video Automation Factory</h1><p class="tag">Turns ordinary footage into YouTube Poop remixes via a multi-agent AI pipeline, FAISS RAG, and multimodal generation</p>
+<div class="cta"><a class="btn" href="#try">▶ Try the demo</a><a class="btn ghost" href="https://github.com/Justin21523/ytp-factory">View Source</a><a class="btn ghost" href="https://justin21523.github.io/en/projects/ytp-factory">← Portfolio</a></div>
+<p class="note">⚠ This is an interactive <b>demo/showcase</b> with representative sample results — the full system runs heavy models (GPU) and is not executed in-browser.</p>
+</div></header>
+<main class="wrap">
+<section id="try"><div class="h2">Live Playground (mock)</div><div class="demo">
+<div class="card"><div style="font-weight:700">Configure a YTP render job</div>
+<div class="field"><label>Source video URL</label><input value="" placeholder="https://youtube.com/watch?v=... or local clip"></div><div class="field"><label>LLM provider</label><select><option>local vLLM (Qwen)</option><option>local DeepSeek</option><option>OpenAI</option><option>LLMVendor</option></select></div><div class="field"><label>TTS voice engine</label><select><option>XTTS (local)</option><option>OpenAI TTS</option></select></div><div class="field"><label>Chaos level</label><select><option>mild</option><option>spicy</option><option>unhinged</option></select></div><div class="field"><label>Enable diffusion assets</label><select><option>off</option><option>SDXL only</option><option>SDXL + AnimateDiff</option></select></div>
+<button class="btn" style="margin-top:16px;width:100%" id="go">Run pipeline (mock)</button>
+</div>
+<div class="card"><div class="h2" style="margin:0 0 12px">Output</div><div class="out" id="out"><div>Configure inputs and run to see a representative result.</div></div></div>
+</div></section>
+<section><div class="h2">Sample Results</div><div class="gal"><div class="thumb" style="background:linear-gradient(135deg,#7c5cff,#00d4ff)">Six-agent orchestration graph (Orchestrator → Segment/Script/Audio/Visual/Quality)</div><div class="thumb" style="background:linear-gradient(135deg,#ff6b6b,#ffd93d)">Pipeline timeline: segment → transcribe → script → tts → remix → compose</div><div class="thumb" style="background:linear-gradient(135deg,#22c55e,#06b6d4)">FAISS multi-modal retrieval over past successful remixes</div><div class="thumb" style="background:linear-gradient(135deg,#f472b6,#a78bfa)">Probabilistic effect stack: stutter, reverse, speedup, freeze, mirror, PiP</div><div class="thumb" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">Priority-based LRU GPU memory manager (16GB VRAM)</div><div class="thumb" style="background:linear-gradient(135deg,#10b981,#3b82f6)">Batch dashboard showing 76 mass-produced videos</div></div></section>
+<section><div class="h2">Benchmarks & Metrics</div><div class="metrics"><div class="metric"><div class="v">76</div><div class="k">Videos mass-produced</div></div><div class="metric"><div class="v">6</div><div class="k">Coordinating AI agents</div></div><div class="metric"><div class="v">~35K</div><div class="k">Lines of Python (src)</div></div><div class="metric"><div class="v">P0–P8</div><div class="k">Phases shipped (v2.0)</div></div><div class="metric"><div class="v">16GB</div><div class="k">VRAM scheduled via LRU</div></div><div class="metric"><div class="v">32</div><div class="k">Test files</div></div></div></section>
+<section><div class="h2">Pipeline / Architecture</div><div class="steps"><span class="step">Segment — slice source footage into candidate clips</span><span class="arrow">→</span><span class="step">Transcribe — faster-whisper speech-to-text per segment</span><span class="arrow">→</span><span class="step">Script — multi-provider LLM rewrites lines (RAG-augmented)</span><span class="arrow">→</span><span class="step">TTS — XTTS / OpenAI re-voices the new script</span><span class="arrow">→</span><span class="step">Remix — contrastive SFX matching + audio ducking/alignment</span><span class="arrow">→</span><span class="step">Compose — compose_final applies probabilistic visual effects</span><span class="arrow">→</span><span class="step">Quality — XGBoost funniness + multi-task scorer gate the output</span></div></section>
+<section><div class="h2">Key Capabilities</div><div class="feat"><div class="card"><h3>Six-agent orchestration</h3><p>Orchestrator coordinates Segment/Script/Audio/Visual/Quality agents with Chain-of-Thought and an inter-agent protocol</p></div><div class="card"><h3>Multi-provider LLM routing</h3><p>Switches between local vLLM/DeepSeek/Qwen and OpenAI/LLMVendor with fuzzy-matched prompt caching</p></div><div class="card"><h3>Multi-modal FAISS RAG</h3><p>Text/audio/video embeddings and a 4-stage retrieval that learns from past successful outputs</p></div><div class="card"><h3>Probabilistic effects engine</h3><p>1977-line compose_final: stutter, reverse, speedup, freeze, jump-cut, mirror, picture-in-picture</p></div><div class="card"><h3>GPU memory manager</h3><p>Priority-based LRU loads/unloads Whisper, embedders, and diffusion models on a single 16GB GPU</p></div><div class="card"><h3>Checkpoint-resumable batching</h3><p>Memory-gated, GPU-cleaning, auto-retrying batch pipeline that drove 76-video production</p></div></div></section>
+<section><div class="h2">Tech Stack</div><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">faster-whisper</span><span class="chip">vLLM / DeepSeek / Qwen</span><span class="chip">OpenAI &amp; LLMVendor APIs</span><span class="chip">XTTS / OpenAI TTS</span><span class="chip">FAISS</span><span class="chip">XGBoost &amp; LoRA GPT-2</span><span class="chip">SDXL / ControlNet / AnimateDiff / SVD</span><span class="chip">moviepy / FFmpeg</span><span class="chip">Docker &amp; systemd</span></div></section>
+</main>
+<footer class="wrap">YTP Factory — AI-Driven Video Automation Factory · interactive showcase · <a href="https://github.com/Justin21523/ytp-factory">GitHub</a> · <a href="https://github.com/Justin21523/ytp-factory#readme">README</a> · <a href="https://justin21523.github.io/en/projects/ytp-factory">justin21523.github.io</a></footer>
+<script>
+var OUT="<div style=\"width:100%\"><div class=\"gal\"><div class=\"thumb\" style=\"background:linear-gradient(135deg,#22c55e,#06b6d4)\">remix_0042_unhinged.mp4 \u2014 0:38 YTP cut, 14 effects applied</div><div class=\"thumb\" style=\"background:linear-gradient(135deg,#f472b6,#a78bfa)\">script_rewrite.txt \u2014 LLM-mangled transcript with funniness score 0.81</div><div class=\"thumb\" style=\"background:linear-gradient(135deg,#f59e0b,#ef4444)\">voiceover_xtts.wav \u2014 re-voiced TTS track, ducked + phase-aligned</div><div class=\"thumb\" style=\"background:linear-gradient(135deg,#10b981,#3b82f6)\">render_manifest.json \u2014 checkpoint, GPU timeline, retry log</div></div><p class=\"note\" style=\"text-align:left\">mock</p></div>";
+document.getElementById('go').onclick=function(){var o=document.getElementById('out');o.innerHTML='<div><span class="spin"></span><div style="margin-top:10px">Running pipeline…</div></div>';setTimeout(function(){o.innerHTML=OUT},900)};
+</script></body></html>
